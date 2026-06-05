@@ -62,8 +62,10 @@ STADIA_API_KEY=your_actual_api_key_here
    ```
 2. Navigate to the **PLUGINS** category on the menu.
 3. Select **Download Driven Maps**.
-4. Press **`[ENTER]`** to start the scan and download.
-5. You can press **`[ESC]`** at any time to cancel or return to the main menu. The download will continue in the background and log its progress to the scrolling console.
+4. Choose your scan mode:
+   * Press **`[ENTER]`** to run a **Scan New (Incremental)** pass: scans only newly added/modified drive files and downloads tiles for only those new routes (runs in milliseconds).
+   * Press **`[A]`** to run a **Scan All (Full/Repair)** pass: re-scans all files, re-calculates all coordinates, and checks/downloads any missing tiles to repair your offline map layer.
+5. You can press **`[ESC]`** at any time to cancel or return to the main menu. The download will continue in the background and log progress to the console.
 
 ---
 
