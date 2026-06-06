@@ -43,9 +43,9 @@ GAME_TO_OSM = {
 
 # Download tiers: fewer zoom levels = less disk, faster rendering
 DOWNLOAD_TIERS = [
-    (12, 10),    # z12: 10km radius (~6 tiles)
-    (13, 5),     # z13: 5km  radius (~12 tiles)
-    (14, 3),     # z14: 3km  radius (~24 tiles)
+    (12, 45),    # z12: 45km radius (~42.6km screen span at Zoom 8)
+    (13, 10),    # z13: 10km radius (~8.5km screen span at Zoom 10)
+    (14, 5),     # z14: 5km  radius (~4.3km screen span at Zoom 11)
 ]
 
 OSM_TILE_SIZE = 256
