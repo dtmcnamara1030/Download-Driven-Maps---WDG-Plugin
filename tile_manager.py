@@ -92,6 +92,8 @@ TILE_URL = _STADIA_BASE
 
 def _lat_lon_to_tile(lat: float, lon: float, zoom: int) -> tuple[int, int]:
     """Convert lat/lon to OSM tile x, y at given zoom."""
+    # Clamp latitude to prevent math domain errors near poles
+    lat = max(-85.05112878, min(lat, 85.05112878))
     n = 2 ** zoom
     x = int((lon + 180.0) / 360.0 * n)
     lat_rad = math.radians(lat)
@@ -306,7 +308,7 @@ def download_tiles(lat: float, lon: float, maps_dir: Path,
 
 
 def download_tiles_for_points(points: list[tuple[float, float]], maps_dir: Path,
-                              callback=None) -> dict:
+                              callback=None, tiers=None) -> dict:
     """Download Stadia Maps Alidade Smooth Dark tiles covering all given lat/lon points.
 
     Uses tiered radii per zoom level for each point.
@@ -315,10 +317,18 @@ def download_tiles_for_points(points: list[tuple[float, float]], maps_dir: Path,
     """
     maps_dir.mkdir(parents=True, exist_ok=True)
 
+    if tiers is None:
+        # Default tight corridor tiers for driven points to avoid downloading thousands of tiles
+        tiers = [
+            (12, 3.0),   # z12: 3.0km corridor
+            (13, 1.5),   # z13: 1.5km corridor
+            (14, 0.8)    # z14: 0.8km corridor
+        ]
+
     # Calculate unique tiles covering all points
     all_tiles: set[tuple[int, int, int]] = set()  # (z, x, y)
     for lat, lon in points:
-        for z, tier_radius in DOWNLOAD_TIERS:
+        for z, tier_radius in tiers:
             for tx, ty in _tiles_in_radius(lat, lon, tier_radius, z):
                 all_tiles.add((z, tx, ty))
 
