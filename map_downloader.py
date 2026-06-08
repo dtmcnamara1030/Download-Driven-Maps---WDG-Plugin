@@ -9,7 +9,7 @@ from watchdogs.tile_manager import download_tiles_for_points
 
 class MapDownloader(PluginBase):
     NAME = "Driven Maps Downloader"
-    VERSION = "1.1"
+    VERSION = "1.2"
     AUTHOR = "dtmcnamara"
     
     def __init__(self):
@@ -153,7 +153,7 @@ class MapDownloader(PluginBase):
                         try:
                             lat = float(row[6]) if row[6] else 0.0
                             lon = float(row[7]) if row[7] else 0.0
-                            if lat != 0.0 and lon != 0.0 and -90 <= lat <= 90 and -180 <= lon <= 180:
+                            if lat != 0.0 and lon != 0.0 and -84.5 <= lat <= 84.5 and -180 <= lon <= 180:
                                 new_coords.append((lat, lon))
                         except ValueError:
                             continue
